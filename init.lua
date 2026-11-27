@@ -761,7 +761,15 @@ do
         client.server_capabilities.hoverProvider = false -- basedpyright handles hover
       end,
     },
-    -- clangd = {},
+    clangd = {
+      -- Use the system clangd and allow it to query the Pico ARM toolchain.
+      cmd = {
+        '/usr/bin/clangd',
+        '--background-index',
+        '--completion-style=detailed',
+        '--query-driver=/usr/bin/arm-none-eabi-*',
+      },
+    },
     -- gopls = {},
     -- pyright = {},
     -- tsc = {},
@@ -846,8 +854,8 @@ do
   --    :Mason
   --
   -- You can press `g?` for help in this menu.
-  -- rustup manages rust-analyzer alongside the Rust toolchain.
-  local ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' end, vim.tbl_keys(servers))
+  -- rustup manages rust-analyzer; clangd comes from the system toolchain.
+  local ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' and name ~= 'clangd' end, vim.tbl_keys(servers))
   vim.list_extend(ensure_installed, {
     -- You can add other tools here that you want Mason to install
   })
@@ -872,6 +880,8 @@ do
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
+        c = true,
+        cpp = true,
         lua = true,
         python = true,
         rust = true,
@@ -887,6 +897,8 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
+      c = { 'clang_format' },
+      cpp = { 'clang_format' },
       rust = { 'rustfmt' },
       -- Conform can also run multiple formatters sequentially
       python = { 'ruff_organize_imports', 'ruff_format' },

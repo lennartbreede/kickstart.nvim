@@ -178,6 +178,8 @@ do
 
   -- Default border style of floating windows.
   vim.o.winborder = 'rounded'
+
+  vim.o.wrap = false
 end
 
 -- ============================================================

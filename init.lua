@@ -916,7 +916,12 @@ do
   -- NOTE: You can also specify plugin using a version range for its git tag.
   --  See `:help vim.version.range()` for more info
   vim.pack.add { { src = gh 'L3MON4D3/LuaSnip', version = vim.version.range '2.*' } }
-  require('luasnip').setup {}
+  require('luasnip').setup {
+    -- Forget a snippet once the cursor leaves it (or its text is deleted),
+    -- so <Tab> doesn't jump back to a stale placeholder elsewhere in the file.
+    region_check_events = 'CursorMoved,CursorMovedI,InsertEnter',
+    delete_check_events = 'TextChanged,InsertLeave',
+  }
 
   -- `friendly-snippets` contains a variety of premade snippets.
   --    See the README about individual language/framework/plugin snippets:

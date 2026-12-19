@@ -220,6 +220,12 @@ do
 
   vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 
+  -- Switch between diagnostics at the end of the line and on virtual lines below it
+  vim.keymap.set('n', '<leader>td', function()
+    local below = not vim.diagnostic.config().virtual_lines
+    vim.diagnostic.config { virtual_lines = below, virtual_text = not below }
+  end, { desc = '[T]oggle [d]iagnostics below line' })
+
   -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
   -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
   -- is not what someone will guess without a bit more experience.

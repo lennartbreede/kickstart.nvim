@@ -439,10 +439,11 @@ do
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
   vim.pack.add { gh 'kepano/flexoki-neovim' }
+  -- Keep a distinct package name: naysayer.nvim is an older port in the lockfile.
+  vim.pack.add { { src = gh 'RostislavArts/naysayer.nvim', name = 'rostislav-naysayer.nvim' } }
 
   -- Load the colorscheme here.
-  -- Use 'flexoki-light' for the light variant.
-  vim.cmd.colorscheme 'flexoki-dark'
+  vim.cmd.colorscheme 'naysayer'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }

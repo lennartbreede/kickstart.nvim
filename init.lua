@@ -151,6 +151,10 @@ do
   vim.o.splitright = true
   vim.o.splitbelow = true
 
+  -- Use one bottom statusline so split boundaries have their own visible rules.
+  vim.o.laststatus = 3
+  vim.opt.fillchars:append { horiz = '─', horizup = '┴', horizdown = '┬', vert = '│', vertleft = '┤', vertright = '├', verthoriz = '┼' }
+
   -- Sets how neovim will display certain whitespace characters in the editor.
   --  See `:help 'list'`
   --  and `:help 'listchars'`
@@ -219,6 +223,8 @@ do
   }
 
   vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
+
+  vim.keymap.set('n', '<leader>r', function() require('run').current_file() end, { desc = '[R]un code' })
 
   -- Switch between diagnostics at the end of the line and on virtual lines below it
   vim.keymap.set('n', '<leader>td', function()
@@ -447,6 +453,13 @@ do
 
   vim.keymap.set('n', '<leader>uC', function() require('rex-theme').pick() end, { desc = 'Colorscheme' })
   vim.keymap.set('n', '<leader>uB', function() require('rex-theme').toggle_transparent() end, { desc = 'Transparent background' })
+
+  local function highlight_split_borders() vim.api.nvim_set_hl(0, 'WinSeparator', { link = 'Normal' }) end
+  highlight_split_borders()
+  vim.api.nvim_create_autocmd('ColorScheme', {
+    group = vim.api.nvim_create_augroup('visible-split-borders', { clear = true }),
+    callback = highlight_split_borders,
+  })
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
